@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-chain-red: #E30613;
+  --color-chain-black: #1A1A1A;
+  --color-chain-white: #FFFFFF;
+  --color-chain-gray: #F5F5F5;
+  
+  --color-jade: #00A86B;
+  --color-amber: #FFBF00;
+  --color-coral: #E30613; /* Use Chain Red for critical/coral */
+  --color-cyan: #1A1A1A; /* Use Black for info/cyan */
+}
+
+@layer base {
+  body {
+    @apply bg-chain-gray text-chain-black font-sans antialiased;
+    min-height: 100vh;
+  }
+}
+
+.glass-panel {
+  @apply bg-white border border-slate-200 rounded-lg shadow-sm;
+}
+
+.pipeline-node {
+  @apply relative flex flex-col items-center p-4 rounded-lg border-2 transition-all duration-300;
+}
+
+.pipeline-node-active {
+  @apply border-chain-red bg-chain-red/5 shadow-md;
+}
+
+.pipeline-node-pending {
+  @apply border-slate-200 bg-white opacity-50;
+}
+
+.pipeline-node-success {
+  @apply border-jade bg-jade/5;
+}
+
+.pipeline-connector {
+  @apply h-0.5 bg-slate-200 flex-1 mx-2 relative;
+}
+
+.pipeline-connector-active {
+  @apply bg-chain-red;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
